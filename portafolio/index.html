@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniela Rativa Studio - Portafolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f0a14;
+            --bg-card: #181220;
+            --text-light: #ffffff;
+            --gold: #d9bb96;
+            --gold-light: #f3e5cc;
+            --accent-purple: #553459;
+            --accent-green: #144040;
+            --border-color: rgba(217, 187, 150, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* HEADER / NAVBAR */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: var(--bg-dark);
+            border-bottom: 1px solid rgba(217, 187, 150, 0.1);
+            position: relative;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-container {
+            width: 45px;
+            height: 45px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .back-to-menu-btn {
+            background-color: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            z-index: 100;
+        }
+
+        .back-to-menu-btn:hover {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a.active, nav ul li a:hover {
+            color: var(--gold);
+        }
+
+        .btn-contacto {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            padding: 10px 22px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .btn-contacto:hover {
+            background-color: var(--gold-light);
+        }
+
+        /* HERO BANNER - PORTAFOLIO */
+        .portafolio-banner {
+            background: linear-gradient(145deg, var(--accent-green) 0%, var(--accent-purple) 100%);
+            padding: 70px 20px;
+            text-align: center;
+            position: relative;
+            border-bottom: 2px solid var(--gold);
+            box-shadow: inset 0 0 60px rgba(0,0,0,0.4);
+        }
+
+        .portafolio-banner h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 52px;
+            letter-spacing: 4px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .portafolio-banner h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .portafolio-banner p {
+            font-size: 13px;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* MAIN CONTENT AREA - FONDO CLARO */
+        .main-content {
+            background-color: #f7f5f0;
+            padding: 50px 40px 70px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* BOTONES DE FILTRO */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: transparent;
+            border: 1px solid #2d2335;
+            color: #2d2335;
+            padding: 9px 22px;
+            border-radius: 25px;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--bg-dark);
+            color: var(--gold);
+            border-color: var(--bg-dark);
+        }
+
+        /* GRID DE PROYECTOS (4 columnas x 2 filas) */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1350px;
+            width: 100%;
+        }
+
+        .project-card {
+            background-color: var(--bg-dark);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(217, 187, 150, 0.2);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .project-img-container {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            background-color: #000;
+        }
+
+        .project-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        .project-footer-info {
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .project-text-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .project-icon-badge {
+            width: 35px;
+            height: 35px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gold);
+            font-size: 13px;
+            flex-shrink: 0;
+            background-color: rgba(217, 187, 150, 0.05);
+        }
+
+        .project-details {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .project-title {
+            font-family: 'Cinzel', serif;
+            font-size: 13.5px;
+            color: var(--text-light);
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .project-category {
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .project-arrow {
+            color: var(--gold);
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-arrow {
+            transform: translateX(4px);
+        }
+
+        /* BOTÓN CENTRADO CONTACTO */
+        .center-btn-container {
+            margin: 60px 0 20px 0;
+            text-align: center;
+        }
+
+        .main-contact-btn {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            padding: 14px 45px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .main-contact-btn:hover {
+            background-color: var(--gold-light);
+        }
+
+        /* FOOTER AREA */
+        footer {
+            background-color: var(--bg-dark);
+            padding: 50px 20px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(217, 187, 150, 0.1);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        .footer-links {
+            font-size: 12px;
+            color: #a0a0a0;
+            letter-spacing: 0.8px;
+        }
+
+        .footer-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            margin: 0 6px;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Nav -->
+    <header>
+        <div class="header-left">
+            <div class="logo-container">DR</div>
+            <a href="../index.html 5.html" class="back-to-menu-btn">⮌</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html 5.html">INICIO</a></li>
+                <li><a href="../sobre mi/index.html">SOBRE MÍ</a></li>
+                <li><a href="../servicios/index.html">SERVICIOS</a></li>
+                <li><a href="../portafolio/index.html" class="active">PORTAFOLIO</a></li>
+            </ul>
+        </nav>
+        <a href="../contacto/index.html" class="btn-contacto">CONTACTO</a>
+    </header>
+
+    <!-- Portafolio Banner -->
+    <section class="portafolio-banner">
+        <h1>PORTAFOLIO</h1>
+        <h2>UNA SELECCIÓN DE PROYECTOS QUE CUENTAN HISTORIAS VISUALES.</h2>
+        <p>Cada proyecto refleja creatividad, estrategia y pasión por la multimedia.<br>Descubre cómo las ideas se transforman en experiencias memorables.</p>
+    </section>
+
+    <!-- Main Content con fondo claro -->
+    <section class="main-content">
+        
+        <!-- Botones de Filtro -->
+        <div class="filter-buttons">
+            <button class="filter-btn">DISEÑO GRÁFICO</button>
+            <button class="filter-btn">AUDIOVISUAL</button>
+            <button class="filter-btn">FOTOGRAFÍA</button>
+            <button class="filter-btn">ANIMACIÓN</button>
+            <button class="filter-btn">WEB</button>
+        </div>
+
+        <!-- Grid de Proyectos -->
+        <div class="projects-grid">
+            
+            <!-- 1. Spot Publicitario -->
+            <div class="project-card">
+                <div class="project-img-container">
+                    <img src="SPOTPUBLICITARIO.png" alt="Spot Publicitario">
+                </div>
+                <div class="project-footer-info">
+                    <div class="project-text-group">
+                        <div class="project-icon-badge">🎬</div>
+                        <div class="project-details">
+                            <h3 class="project-title">SPOT PUBLICITARIO</h3>
+                            <span class="project-category">Dirección & Producción</span>
+                        </div>
+                    </div>
+                    <span class="project-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- 2. Campaña Lumière -->
+            <div class="project-card">
+                <div class="project-img-container">
+                    <img src="CAMPAÑA.png" alt="Campaña Lumière">
+                </div>
+                <div class="project-footer-info">
+                    <div class="project-text-group">
+                        <div class="project-icon-badge">📷</div>
+                        <div class="project-details">
+                            <h3 class="project-title">CAMPAÑA LUMIÈRE</h3>
+                            <span class="project-category">Dirección de arte & Producción</span>
+                        </div>
+                    </div>
+                    <span class="project-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- 3. Retratos Visuales -->
+            <div class="project-card">
+                <div class="project-img-container">
+                    <img src="RETRATO.png" alt="Retratos Visuales">
+                </div>
+                <div class="project-footer-info">
+                    <div class="project-text-group">
+                        <div class="project-icon-badge">📷</div>
+                        <div class="project-details">
+                            <h3 class="project-title">RETRATOS VISUALES</h3>
+                            <span class="project-category">Fotografía & Edición</span>
+                        </div>
+                    </div>
+                    <span class="project-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- 4. Color Grading -->
+            <div class="project-card">
+                <div class="project-img-container">
+                    <img src="COLOR.png" alt="Color Grading">
+                </div>
+                <div class="project-footer-info">
+                    <div class="project-text-group">
+                        <div class="project-icon-badge">🎛️</div>
+                        <div class="project-details">
+                            <h3 class="project-title">COLOR GRADING</h3>
+                            <span class="project-category">Postproducción</span>
+                        </div>
+                    </div>
+                    <span class="project-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- 5. Identidad Visual -->
+            <div class="project-card">
+                <div class="project-img-container">
+                    <img src="IDENTIDAD.png" alt="Identidad Visual">
+                </div>
+                <div class="project-footer-info">
+                    <div class="project-text-group">
+                        <div class="project-icon-badge">✏️</div>
+                        <div class="project-details">
+                            <h3 class="project-title">IDENTIDAD VISUAL</h3>
+                            <span class="project-category">Diseño Gráfico</span>
+                        </div>
+                    </div>
+                    <span class="project-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- 6. Piezas 3D -->
+            <div class="project-card">
+                <div class="project-img-container">
+                    <img src="3D.png" alt="Piezas 3D">
+                </div>
+                <div class="project-footer-info">
+                    <div class="project-text-group">
+                        <div class="project-icon-badge">🧊</div>
+                        <div class="project-details">
+                            <h3 class="project-title">PIEZAS 3D</h3>
+                            <span class="project-category">Modelado & Animación</span>
+                        </div>
+                    </div>
+                    <span class="project-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- 7. Sitio Web - DR Studio -->
+            <div class="project-card">
+                <div class="project-img-container">
+                    <img src="SITIOWEB.png" alt="Sitio Web">
+                </div>
+                <div class="project-footer-info">
+                    <div class="project-text-group">
+                        <div class="project-icon-badge">&lt;/&gt;</div>
+                        <div class="project-details">
+                            <h3 class="project-title">SITIO WEB - DR STUDIO</h3>
+                            <span class="project-category">Diseño & Desarrollo Web</span>
+                        </div>
+                    </div>
+                    <span class="project-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- 8. Videoclip Musical -->
+            <div class="project-card">
+                <div class="project-img-container">
+                    <img src="VIDEOCLIP.png" alt="Videoclip Musical">
+                </div>
+                <div class="project-footer-info">
+                    <div class="project-text-group">
+                        <div class="project-icon-badge">🎵</div>
+                        <div class="project-details">
+                            <h3 class="project-title">VIDEOCLIP MUSICAL</h3>
+                            <span class="project-category">Dirección & Edición</span>
+                        </div>
+                    </div>
+                    <span class="project-arrow">→</span>
+                </div>
+            </div>
+
+        </div>
+
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+          <!-- Botón de Contacto central -->
+        <div class="center-btn-container">
+            <a href="../contacto/index.html" class="main-contact-btn">CONTACTO</a>
+        </div>
+<br>
+          </div>
+        <div class="social-icons">
+        <!-- Enlace a Facebook -->
+        <a href="https://www.facebook.com/daniela.rativa.71" target="_blank" rel="noopener noreferrer" class="social-icon">f</a>
+        
+        <!-- Enlace a Instagram -->
+        <a href="https://www.instagram.com/daniela.rativart" target="_blank" rel="noopener noreferrer" class="social-icon">ig</a>
+        
+        <!-- Enlace a WhatsApp (reemplaza el número con tu código de país y teléfono sin espacios ni símbolos) -->
+        <a href="https://wa.me/573135920597" target="_blank" rel="noopener noreferrer" class="social-icon">w</a>
+    </div>
+        <div class="footer-links">
+            <a href="#">Copyright 2026 </a> | 
+            <a href="#">Diseñado por Daniela</a>
+        
+        </div>
+    </footer>
+
+</body>
+</html>

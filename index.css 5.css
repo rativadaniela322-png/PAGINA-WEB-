@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniela Rativa Studio</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-circle">DR</div>
+        </div>
+        <nav class="nav-menu">
+            <!-- Reemplaza las rutas por tus archivos de imagen (.jpg, .png, .webp) -->
+            <a href="inicio.jpg" target="_blank">INICIO</a>
+            <a href="sobre-mi.jpg" target="_blank">SOBRE MÍ</a>
+            <a href="servicios.jpg" target="_blank">SERVICIOS</a>
+            <a href="portafolio.jpg" target="_blank">PORTAFOLIO</a>
+            
+        </nav>
+        <div class="contacto-btn-container">
+            <a href="contacto.png" target="_blank" class="btn-contacto">CONTACTO</a>
+            
+        </div>
+        <div class="menu-hamburguesa">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- SECCIÓN HERO / PRINCIPAL -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>DANIELA RATIVA STUDIO</h1>
+            <p>CREACIÓN AUDIOVISUAL & CINEMATOGRÁFICA</p>
+            <div class="hero-buttons">
+                <a href="portafolio.jpg" target="_blank" class="btn-outline">EXPLORAR PORTAFOLIO</a>
+                <a href="servicios.jpg" target="_blank" class="btn-outline">VER SERVICIOS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CATEGORÍAS / SERVICIOS -->
+    <section class="servicios-cards" id="servicios">
+        <!-- Reemplaza por la ruta de tu imagen -->
+        <a href="produccion.jpg" target="_blank" class="card-link">
+            <div class="card-servicio">
+                <span class="icono">🎞️</span>
+                <h3>PRODUCCIÓN</h3>
+            </div>
+        </a>
+
+        <!-- Reemplaza por la ruta de tu imagen -->
+        <a href="direccion.jpg" target="_blank" class="card-link">
+            <div class="card-servicio card-destacada">
+                <span class="icono">🎬</span>
+                <h3>DIRECCIÓN</h3>
+            </div>
+        </a>
+
+        <!-- Reemplaza por la ruta de tu imagen -->
+        <a href="postproduccion.jpg" target="_blank" class="card-link">
+            <div class="card-servicio">
+                <span class="icono">🎦</span>
+                <h3>POSTPRODUCCIÓN</h3>
+            </div>
+        </a>
+    </section>
+
+    <!-- SECCIÓN DE GALERÍA / PORTAFOLIO -->
+    <section class="portafolio-section" id="portafolio">
+        <div class="galeria-flex">
+            <div class="galeria-item">
+                <img src="tu-imagen-1.png" alt="Mockup 1" class="img-png">
+            </div>
+            <div class="galeria-item">
+                <img src="tu-imagen-2.png" alt="Mockup 2" class="img-png">
+            </div>
+            <div class="galeria-item">
+                <img src="tu-imagen-3.png" alt="Mockup 3" class="img-png">
+            </div>
+            <div class="galeria-item">
+                <img src="tu-imagen-4.png" alt="Mockup 4" class="img-png">
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contacto">
+        <a href="contacto.jpg" target="_blank" class="btn-contacto">CONTACTO</a>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/tu_usuario" target="_blank">f</a>
+            <a href="https://www.instagram.com/tu_usuario" target="_blank">ig</a>
+            <a href="https://wa.me/57TuNumeroDeTelefono" target="_blank">wa</a>
+        </div>
+        <div class="footer-links">
+            <span>Logo&Lines</span> | <span>Cvsnnemi</span> | <span>Cagil & Sosce</span> | <span>Logiut Colre</span>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniela Rativa Studio - Sobre Mí</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f0a14;
+            --bg-card: #181220;
+            --text-light: #ffffff;
+            --gold: #d9bb96;
+            --gold-light: #f3e5cc;
+            --accent-purple: #553459;
+            --accent-green: #144040;
+            --border-color: rgba(217, 187, 150, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* HEADER / NAVBAR */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: var(--bg-dark);
+            border-bottom: 1px solid rgba(217, 187, 150, 0.1);
+            position: relative;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-container {
+            width: 45px;
+            height: 45px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .back-to-menu-btn {
+            background-color: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            z-index: 100;
+        }
+
+        .back-to-menu-btn:hover {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a.active, nav ul li a:hover {
+            color: var(--gold);
+        }
+
+        .btn-contacto {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            padding: 10px 22px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .btn-contacto:hover {
+            background-color: var(--gold-light);
+        }
+
+        /* HERO BANNER - SOBRE MÍ */
+        .sobremi-banner {
+            background: linear-gradient(145deg, var(--accent-green) 0%, var(--accent-purple) 100%);
+            padding: 70px 20px;
+            text-align: center;
+            position: relative;
+            border-bottom: 2px solid var(--gold);
+            box-shadow: inset 0 0 60px rgba(0,0,0,0.4);
+        }
+
+        .sobremi-banner h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 52px;
+            letter-spacing: 4px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .sobremi-banner h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            letter-spacing: 3.5px;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* MAIN CONTENT AREA - SOBRE MÍ */
+        .main-content {
+            background-color: #120d18;
+            padding: 60px 40px;
+            min-height: 750px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+            max-width: 1200px;
+            width: 100%;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .about-image-wrapper img {
+            width: 100%;
+            max-width: 460px;
+            height: 560px;
+            border-radius: 20px;
+            object-fit: cover;
+            object-position: center top;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .about-text-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .info-block {
+            position: relative;
+            padding-left: 25px;
+            border-left: 1px solid rgba(217, 187, 150, 0.3);
+        }
+
+        .info-block h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            color: var(--gold);
+            margin-bottom: 8px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-block p {
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: #dcd6e0;
+            font-weight: 300;
+        }
+
+        .skills-pills-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            max-width: 1200px;
+            width: 100%;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .skill-pill {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-pill span {
+            color: var(--gold);
+            font-size: 14px;
+        }
+
+        .skill-pill:hover {
+            border-color: var(--gold);
+            background-color: var(--accent-purple);
+        }
+
+        /* FOOTER AREA */
+        footer {
+            background-color: var(--bg-dark);
+            padding: 60px 20px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(217, 187, 150, 0.1);
+        }
+
+        .footer-contact-btn {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            padding: 14px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-decoration: none;
+            margin-bottom: 45px;
+            transition: background 0.3s ease;
+        }
+
+        .footer-contact-btn:hover {
+            background-color: var(--gold-light);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        .footer-links {
+            font-size: 12px;
+            color: #a0a0a0;
+            letter-spacing: 0.8px;
+        }
+
+        .footer-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            margin: 0 6px;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        @media (max-width: 900px) {
+            .about-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .about-image-wrapper img {
+                height: 400px;
+            }
+            .info-block {
+                padding-left: 0;
+                border-left: none;
+            }
+            .info-block h3 {
+                justify-content: center;
+            }
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Nav -->
+    <header>
+        <div class="header-left">
+            <div class="logo-container">DR</div>
+            <a href="../index.html 5.html" class="back-to-menu-btn">⮌</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html 5.html">INICIO</a></li>
+                <li><a href="../sobre mi/index.html" class="active">SOBRE MÍ</a></li>
+                <li><a href="../servicios/index.html">SERVICIOS</a></li>
+                <li><a href="../posproducción/index.html">PORTAFOLIO</a></li>
+            </ul>
+        </nav>
+        <a href="../contacto/index.html" class="btn-contacto">CONTACTO</a>
+    </header>
+
+    <!-- Sobre Mí Banner -->
+    <section class="sobremi-banner">
+        <h1>SOBRE MÍ</h1>
+        <h2>PASIÓN. CREACIÓN. PROPÓSITO.</h2>
+    </section>
+
+    <!-- Main Content: Biografía y Píldoras -->
+    <section class="main-content">
+        <div class="about-container">
+            
+            <!-- Columna Izquierda: Fotografía Grande -->
+          <div class="about-image-wrapper">
+                <img src="foto.jpg" alt="Daniela Rativa">
+            </div>
+            <!-- Columna Derecha: Bloques de Texto -->
+            <div class="about-text-content">
+                <div class="info-block">
+                    <h3>✦ Hola, soy Daniela Rativa,</h3>
+                    <p>creadora visual y apasionada por contar historias a través de la multimedia. Mi enfoque combina la sensibilidad artística con la estrategia digital para transformar ideas en experiencias visuales memorables.</p>
+                </div>
+
+                <div class="info-block">
+                    <h3>✦ ¿Qué hago en este espacio?</h3>
+                    <p>Este portafolio es el reflejo de mi trabajo y evolución en el diseño, la edición y la producción audiovisual. Aquí confluyen la dirección de arte, el diseño gráfico, la animación y el desarrollo web, fusionando técnica y estética para dar vida a proyectos con identidad propia.</p>
+                </div>
+
+                <div class="info-block">
+                    <h3>✦ ¿Para qué existe este proyecto?</h3>
+                    <p>Más que un archivo de trabajos, este espacio nace con el propósito de conectar, proponer y aportar valor. Busco que cada marca, empresa o persona con una visión ambiciosa encuentre aquí un aliado estratégico para destacar visualmente en un entorno digital cada vez más competitivo.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Píldoras Inferiores -->
+        <div class="skills-pills-container">
+            <div class="skill-pill">
+                <span>🎥</span> Dirección de arte
+            </div>
+            <div class="skill-pill">
+                <span>✍</span> Diseño gráfico
+            </div>
+            <div class="skill-pill">
+                <span>▶</span> Edición audiovisual
+            </div>
+            <div class="skill-pill">
+                <span>&lt;/&gt;</span> Desarrollo web
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+  <footer>
+    <a href="../contacto/index.html" class="footer-contact-btn">CONTACTO</a>
+    <div class="social-icons">
+        <!-- Enlace a Facebook -->
+        <a href="https://www.facebook.com/daniela.rativa.71" target="_blank" rel="noopener noreferrer" class="social-icon">f</a>
+        
+        <!-- Enlace a Instagram -->
+        <a href="https://www.instagram.com/daniela.rativart" target="_blank" rel="noopener noreferrer" class="social-icon">ig</a>
+        
+        <!-- Enlace a WhatsApp (reemplaza el número con tu código de país y teléfono sin espacios ni símbolos) -->
+        <a href="https://wa.me/573135920597" target="_blank" rel="noopener noreferrer" class="social-icon">w</a>
+    </div>
+</div>
+        <div class="footer-links">
+            <a href="#">Copyright 2026 </a> | 
+            <a href="#">Diseñado por Daniela</a>
+        
+        </div>
+  </footer>
+</body>
+</html>

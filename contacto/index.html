@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniela Rativa Studio - Contacto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f0a14;
+            --bg-card: #181220;
+            --text-light: #ffffff;
+            --gold: #d9bb96;
+            --gold-light: #f3e5cc;
+            --accent-purple: #553459;
+            --accent-green: #144040;
+            --border-color: rgba(217, 187, 150, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* HEADER / NAVBAR */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: var(--bg-dark);
+            border-bottom: 1px solid rgba(217, 187, 150, 0.1);
+            position: relative;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-container {
+            width: 45px;
+            height: 45px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        /* BOTÓN "VOLVER A MENÚ" AL LADO DEL LOGO */
+        .back-to-menu-btn {
+            background-color: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            z-index: 100;
+        }
+
+        .back-to-menu-btn:hover {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a.active, nav ul li a:hover {
+            color: var(--gold);
+        }
+
+        .btn-contacto {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            padding: 10px 22px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .btn-contacto:hover {
+            background-color: var(--gold-light);
+        }
+
+        /* HERO BANNER - CONTACTO */
+        .contacto-banner {
+            background: linear-gradient(145deg, var(--accent-green) 0%, var(--accent-purple) 100%);
+            padding: 70px 20px;
+            text-align: center;
+            position: relative;
+            border-bottom: 2px solid var(--gold);
+            box-shadow: inset 0 0 60px rgba(0,0,0,0.4);
+        }
+
+        .contacto-banner h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 52px;
+            letter-spacing: 4px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .contacto-banner h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            letter-spacing: 3.5px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .contacto-banner p {
+            font-size: 15px;
+            color: var(--text-light);
+            max-width: 550px;
+            margin: 0 auto;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* MAIN CONTENT AREA - CONTACTO */
+        .main-content {
+            background-color: #120d18;
+            padding: 60px 40px;
+            min-height: 750px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* CARD DE INFORMACIÓN DE ESTUDIO */
+        .studio-info-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .studio-header span {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .studio-header h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .studio-header p {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border-top: 1px solid rgba(217, 187, 150, 0.15);
+            padding-top: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gold);
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .contact-text strong {
+            display: block;
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 2px;
+        }
+
+        .contact-text span {
+            font-size: 12px;
+            color: #b0b0b0;
+        }
+
+        /* FORMULARIO DE CONTACTO */
+        .contact-form-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            background-color: #100b16;
+            border: 1px solid rgba(217, 187, 150, 0.2);
+            border-radius: 8px;
+            padding: 14px 16px;
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        .submit-btn {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 30px;
+            padding: 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--gold-light);
+        }
+
+        .form-security-note {
+            text-align: center;
+            font-size: 11px;
+            color: #999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            margin-top: 5px;
+        }
+
+        /* FOOTER AREA */
+        footer {
+            background-color: var(--bg-dark);
+            padding: 60px 20px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(217, 187, 150, 0.1);
+        }
+
+        .footer-contact-btn {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            padding: 14px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-decoration: none;
+            margin-bottom: 45px;
+            transition: background 0.3s ease;
+        }
+
+        .footer-contact-btn:hover {
+            background-color: var(--gold-light);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        .footer-links {
+            font-size: 12px;
+            color: #a0a0a0;
+            letter-spacing: 0.8px;
+        }
+
+        .footer-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            margin: 0 6px;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Responsive para pantallas pequeñas */
+        @media (max-width: 900px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Nav -->
+    <header>
+        <div class="header-left">
+            <div class="logo-container">DR</div>
+            <a href="../index.html 5.html" class="back-to-menu-btn">⮌</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html 5.html">INICIO</a></li>
+                <li><a href="../sobre mi/index.html">SOBRE MÍ</a></li>
+                <li><a href="../servicios/index.html">SERVICIOS</a></li>
+                <li><a href="../portafolio/index.html">PORTAFOLIO</a></li>
+            </ul>
+        </nav>
+        <a href="../contacto/index.html" class="btn-contacto">CONTACTO</a>
+    </header>
+
+    <!-- Contacto Banner -->
+    <section class="contacto-banner">
+        <h1>CONTACTO</h1>
+        <h2>HABLEMOS DE TU PROYECTO</h2>
+        <p>Cuéntame tu idea y juntos la convertiremos en una historia inolvidable.</p>
+    </section>
+
+    <!-- Main Content: Studio Info & Form -->
+    <section class="main-content">
+        <div class="contact-container">
+            
+            <!-- Columna Izquierda: Información del Estudio -->
+            <div class="studio-info-card">
+                <div class="studio-header">
+                    <span>Estudio</span>
+                    <h3>Daniela Rativa Studio</h3>
+                    <p>Creación Audiovisual & Cinematográfica</p>
+                </div>
+
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <strong>Bogotá, Colombia</strong>
+                            <span>Frente a Titán Plaza</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">✉</div>
+                        <div class="contact-text">
+                            <strong>danielarativastudio@gmail.com</strong>
+                            <span>Respuesta en menos de 24h</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-text">
+                            <strong>+57 313 347 2653</strong>
+                            <span>Lunes a Viernes 9AM - 7PM</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📷</div>
+                        <div class="contact-text">
+                            <strong>@danielarativastudio</strong>
+                            <span>Sígueme en Instagram</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💬</div>
+                        <div class="contact-text">
+                            <strong>Escríbeme por WhatsApp</strong>
+                            <span>Respuesta más rápida</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Formulario -->
+            <div class="contact-form-card">
+                <form action="#" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="Tu email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label for="asunto">Asunto</label>
+                        <input type="text" id="asunto" name="asunto" placeholder="Asunto de tu proyecto" required>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label for="mensaje">Cuéntame sobre tu proyecto</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="Cuéntame tu idea, necesidades y cualquier detalle importante..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        ENVIAR MENSAJE →
+                    </button>
+                    
+                    <div class="form-security-note">
+                        🔒 Tu información está 100% segura y confidencial.
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+  <footer>
+    <a href="../contacto/index.html" class="footer-contact-btn">CONTACTO</a>
+    <div class="social-icons">
+        <!-- Enlace a Facebook -->
+        <a href="https://www.facebook.com/daniela.rativa.71" target="_blank" rel="noopener noreferrer" class="social-icon">f</a>
+        
+        <!-- Enlace a Instagram -->
+        <a href="https://www.instagram.com/daniela.rativart" target="_blank" rel="noopener noreferrer" class="social-icon">ig</a>
+        
+        <!-- Enlace a WhatsApp (reemplaza el número con tu código de país y teléfono sin espacios ni símbolos) -->
+        <a href="https://wa.me/573135920597" target="_blank" rel="noopener noreferrer" class="social-icon">w</a>
+    </div>
+</div>
+        <div class="footer-links">
+            <a href="#">Copyright 2026 </a> | 
+            <a href="#">Diseñado por Daniela</a>
+        
+        </div>
+          </footer>
+
+</body>
+</html>
